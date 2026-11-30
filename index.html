@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>피클 합동 비서실</title>
+<meta name="description" content="김비서와 수환 비서가 함께 쓰는 작은 오피스. 업무 집중, 커피 타임, 합동 회의를 눌러 두 비서의 하루를 들여다보세요.">
+<meta name="theme-color" content="#fdf6ec">
+<meta property="og:title" content="🏢 피클 합동 비서실">
+<meta property="og:description" content="김비서와 수환 비서가 함께 쓰는 작은 오피스 맵">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%23fdf2e2'/%3E%3Ctext x='50' y='72' font-size='58' text-anchor='middle'%3E%F0%9F%8F%A2%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app">
+
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-badge" aria-hidden="true">🏢</span>
+      <div class="brand-text">
+        <h1>피클 합동 비서실</h1>
+        <p>김비서 · 수환 비서가 함께 쓰는 작은 사무실</p>
+      </div>
+    </div>
+    <div class="now" id="clock" aria-label="현재 시각">--:--</div>
+  </header>
+
+  <main class="layout">
+
+    <section class="stage-wrap">
+      <div class="stage" id="stage">
+        <canvas id="office" role="img"
+          aria-label="피클 합동 비서실 오피스 맵. 왼쪽 위는 김비서의 책상, 오른쪽 위는 수환 비서의 책상, 가운데는 회의 테이블, 왼쪽 아래는 커피 바, 오른쪽 아래는 라운지 소파입니다."></canvas>
+        <div class="bubbles" id="bubbles"></div>
+      </div>
+
+      <nav class="controls" aria-label="비서실 조작">
+        <button type="button" class="ctrl" data-mode="focus">💼 업무 집중</button>
+        <button type="button" class="ctrl" data-mode="coffee">☕ 커피 타임</button>
+        <button type="button" class="ctrl" data-mode="meeting">🤝 합동 회의</button>
+        <button type="button" class="ctrl ctrl-say" id="sayBtn">💬 한마디 남기기</button>
+      </nav>
+      <p class="hint">같은 버튼을 한 번 더 누르면 자유롭게 돌아다녀요 · 캐릭터나 가구를 눌러도 반응해요</p>
+    </section>
+
+    <aside class="panel" id="panel" aria-labelledby="panelTitle">
+      <h2 id="panelTitle">비서실 현황</h2>
+
+      <ul class="roster" id="roster">
+        <li class="who" data-id="A">
+          <span class="avatar avatar-a" aria-hidden="true">ㄱ</span>
+          <div class="who-main">
+            <div class="who-top">
+              <strong>김비서</strong>
+              <button type="button" class="chip" data-rest="A" aria-pressed="false">근무 중</button>
+            </div>
+            <p class="status" data-status="A">책상에서 집중 중</p>
+          </div>
+        </li>
+        <li class="who" data-id="B">
+          <span class="avatar avatar-b" aria-hidden="true">🥒</span>
+          <div class="who-main">
+            <div class="who-top">
+              <strong>수환 비서</strong>
+              <button type="button" class="chip" data-rest="B" aria-pressed="false">근무 중</button>
+            </div>
+            <p class="status" data-status="B">책상에서 집중 중</p>
+          </div>
+        </li>
+      </ul>
+
+      <section class="memo" aria-labelledby="memoTitle">
+        <h3 id="memoTitle">💬 한마디 <span class="count" id="memoCount">0</span></h3>
+        <form class="memo-form" id="memoForm" autocomplete="off">
+          <label class="sr-only" for="memoInput">비서들에게 남길 한마디</label>
+          <input id="memoInput" type="text" maxlength="60" placeholder="예: 오늘도 화이팅!">
+          <button type="submit">남기기</button>
+        </form>
+        <ul class="memo-list" id="memoList"></ul>
+        <p class="memo-hint">남긴 말은 이 브라우저에만 저장돼요.</p>
+      </section>
+
+      <p class="privacy">공개 페이지예요. 개인정보 없이 캐릭터와 오피스 풍경만 담았어요.</p>
+    </aside>
+
+  </main>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
