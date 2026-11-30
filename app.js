@@ -81,6 +81,7 @@
   ];
 
   /* ------------------------------------------------------------ navigation */
+  var CS = 1.4;               // 캐릭터 크기 배율
   var CELL = 20;
   var GW = Math.ceil(W / CELL), GH = Math.ceil(H / CELL);
   var blocked = new Uint8Array(GW * GH);
@@ -91,14 +92,14 @@
       FURN.deskA, FURN.deskB, FURN.bar, FURN.sofa, FURN.plantL, FURN.plantR,
       { x: FURN.table.cx - FURN.table.rx, y: FURN.table.cy - FURN.table.ry, w: FURN.table.rx * 2, h: FURN.table.ry * 2 }
     ];
-    var INFLATE = 14;
+    var INFLATE = 19;
     solids = rects.map(function (r) {
       return { x: r.x - INFLATE, y: r.y - INFLATE, w: r.w + INFLATE * 2, h: r.h + INFLATE * 2 };
     });
     for (var gy = 0; gy < GH; gy++) {
       for (var gx = 0; gx < GW; gx++) {
         var x = gx * CELL + CELL / 2, y = gy * CELL + CELL / 2;
-        var b = (x < 26 || x > W - 26 || y < 74 || y > H - 24);
+        var b = (x < 30 || x > W - 30 || y < 74 || y > H - 32);
         if (!b) {
           for (var i = 0; i < solids.length; i++) {
             var s = solids[i];
@@ -111,7 +112,7 @@
   })();
 
   function pointBlocked(x, y) {
-    if (x < 24 || x > W - 24 || y < 70 || y > H - 20) return true;
+    if (x < 28 || x > W - 28 || y < 70 || y > H - 30) return true;
     for (var i = 0; i < solids.length; i++) {
       var s = solids[i];
       if (x > s.x + 2 && x < s.x + s.w - 2 && y > s.y + 2 && y < s.y + s.h - 2) return true;
@@ -274,7 +275,7 @@
     if (!a.bubbleEl) return;
     var left = Math.min(Math.max(a.x, 92), W - 92);
     a.bubbleEl.style.left = (left / W * 100) + '%';
-    a.bubbleEl.style.top = ((a.y - 66) / H * 100) + '%';
+    a.bubbleEl.style.top = ((a.y - (52 * CS + 16)) / H * 100) + '%';
   }
 
   /* ------------------------------------------------------------- movement */
@@ -606,7 +607,6 @@
     drawWindow(206, 8, 178, 38);
     drawWindow(572, 8, 178, 38);
     drawClock();
-
     // 액자
     ctx.fillStyle = '#e9cba7';
     rr(58, 8, 92, 38, 4);
@@ -670,6 +670,56 @@
     ctx.closePath();
     ctx.fill();
     ctx.restore();
+  }
+
+  function drawFrameWalls() {
+    ctx.fillStyle = '#f1e0c8';
+    ctx.fillRect(0, 56, 12, H - 56);
+    ctx.fillRect(W - 12, 56, 12, H - 56);
+    ctx.fillRect(0, 580, W, 20);
+
+    ctx.fillStyle = '#e3c9a7';
+    ctx.fillRect(12, 56, 3, H - 56);
+    ctx.fillRect(W - 15, 56, 3, H - 56);
+    ctx.fillRect(0, 580, W, 3);
+
+    var g1 = ctx.createLinearGradient(15, 0, 40, 0);
+    g1.addColorStop(0, 'rgba(112,78,44,.12)');
+    g1.addColorStop(1, 'rgba(112,78,44,0)');
+    ctx.fillStyle = g1;
+    ctx.fillRect(15, 56, 26, H - 56);
+
+    var g2 = ctx.createLinearGradient(W - 15, 0, W - 40, 0);
+    g2.addColorStop(0, 'rgba(112,78,44,.12)');
+    g2.addColorStop(1, 'rgba(112,78,44,0)');
+    ctx.fillStyle = g2;
+    ctx.fillRect(W - 41, 56, 26, H - 56);
+
+    var g3 = ctx.createLinearGradient(0, 580, 0, 552);
+    g3.addColorStop(0, 'rgba(112,78,44,.14)');
+    g3.addColorStop(1, 'rgba(112,78,44,0)');
+    ctx.fillStyle = g3;
+    ctx.fillRect(0, 552, W, 28);
+  }
+
+  function drawDecor() {
+    // 오른쪽 벽 앞 택배 상자
+    ctx.fillStyle = '#e0b78c';
+    rr(902, 536, 36, 30, 4);
+    ctx.fill();
+    ctx.strokeStyle = 'rgba(150,110,70,.35)';
+    ctx.lineWidth = 1.5;
+    ctx.stroke();
+    ctx.fillStyle = '#d2a06f';
+    rr(908, 522, 24, 16, 3);
+    ctx.fill();
+    ctx.strokeStyle = 'rgba(150,110,70,.35)';
+    ctx.stroke();
+    ctx.strokeStyle = '#b98d63';
+    ctx.beginPath();
+    ctx.moveTo(920, 536);
+    ctx.lineTo(920, 566);
+    ctx.stroke();
   }
 
   function drawRug() {
@@ -1295,12 +1345,12 @@
     var tilt = walking ? Math.sin(a.walkPhase) * 0.06 : Math.sin(t * 1.4) * 0.02;
     var blink = a.blink > 0;
 
-    shadow(a.x, a.y + 1, 24, 8, 0.17);
+    shadow(a.x, a.y + 1, 24 * CS, 8 * CS, 0.17);
 
     ctx.save();
     ctx.translate(a.x, a.y - bob);
-    ctx.scale(a.facing, 1);
     ctx.rotate(tilt);
+    ctx.scale(a.facing * CS, CS);
 
     // 발
     ctx.fillStyle = '#b23b33';
@@ -1334,24 +1384,24 @@
 
     // 얼굴
     var p = a.facing > 0 ? 0.8 : -0.8;
-    eye(-13, -44, 4.4, blink, p);
-    eye(-2, -44, 4.4, blink, p);
+    eye(-13, -46, 4.4, blink, p);
+    eye(-2, -46, 4.4, blink, p);
     ctx.fillStyle = 'rgba(255,150,140,.55)';
     ctx.beginPath();
-    ctx.ellipse(-19, -37, 3.4, 2.2, 0, 0, Math.PI * 2);
-    ctx.ellipse(3, -37, 3.4, 2.2, 0, 0, Math.PI * 2);
+    ctx.ellipse(-21, -41, 3.4, 2.2, 0, 0, Math.PI * 2);
+    ctx.ellipse(4, -41, 3.4, 2.2, 0, 0, Math.PI * 2);
     ctx.fill();
 
     // 입
     ctx.strokeStyle = '#7d271f';
-    ctx.lineWidth = 1.6;
+    ctx.lineWidth = 1.7;
     ctx.lineCap = 'round';
     ctx.beginPath();
     if (a.state === 'meeting' || a.state === 'coffee') {
-      ctx.arc(-8, -37, 3, 0.15 * Math.PI, 0.85 * Math.PI);
+      ctx.arc(-8, -38.5, 2.6, 0.15 * Math.PI, 0.85 * Math.PI);
     } else {
-      ctx.moveTo(-11, -36);
-      ctx.lineTo(-5, -36);
+      ctx.moveTo(-10.5, -38.5);
+      ctx.lineTo(-5.5, -38.5);
     }
     ctx.stroke();
 
@@ -1376,12 +1426,12 @@
     var tilt = walking ? Math.sin(a.walkPhase) * 0.06 : Math.sin(t * 1.5) * 0.025;
     var blink = a.blink > 0;
 
-    shadow(a.x, a.y + 1, 22, 8, 0.17);
+    shadow(a.x, a.y + 1, 22 * CS, 8 * CS, 0.17);
 
     ctx.save();
     ctx.translate(a.x, a.y - bob);
-    ctx.scale(a.facing, 1);
     ctx.rotate(tilt);
+    ctx.scale(a.facing * CS, CS);
 
     // 발
     ctx.fillStyle = '#2f9d8c';
@@ -1469,6 +1519,7 @@
     ctx.clearRect(0, 0, W, H);
     drawFloor();
     drawWall(t);
+    drawFrameWalls();
     drawRug();
     drawTable(t);
     drawDeskA();
@@ -1477,8 +1528,10 @@
     drawSofa(t);
     drawPlant(FURN.plantL.x + 19, FURN.plantL.y + 34, 1.05);
     drawPlant(FURN.plantR.x + 19, FURN.plantR.y + 34, 1.05);
-    drawPlant(612, 566, 0.85);
+    drawPlant(612, 570, 0.85);
+    drawPlant(42, 568, 0.95);
     drawCat(t);
+    drawDecor();
 
     var order = [A, B].sort(function (p, q) { return p.y - q.y; });
     order.forEach(function (a) {
@@ -1552,7 +1605,7 @@
   function hitAgent(p) {
     var hit = null;
     [A, B].forEach(function (a) {
-      if (Math.hypot(p.x - a.x, p.y - (a.y - 28)) < 34) hit = a;
+      if (Math.hypot(p.x - a.x, p.y - (a.y - 30 * CS)) < 36 * CS) hit = a;
     });
     return hit;
   }
