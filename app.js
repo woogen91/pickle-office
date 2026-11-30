@@ -321,20 +321,18 @@
     }
   }
 
-  function spotFor(a, kind) {
+  function pickSpot(a, spots) {
     var other = a.id === 'A' ? B : A;
+    var mine = a.id === 'A' ? spots[0] : spots[1];
+    var alt = a.id === 'A' ? spots[1] : spots[0];
+    return Math.hypot(mine.x - other.x, mine.y - other.y) < 50 ? alt : mine;
+  }
+
+  function spotFor(a, kind) {
     if (kind === 'desk') return a.id === 'A' ? SPOTS.deskA : SPOTS.deskB;
-    if (kind === 'coffee') {
-      var p = SPOTS.coffee[0], q = SPOTS.coffee[1];
-      return Math.hypot(p.x - other.x, p.y - other.y) >= Math.hypot(q.x - other.x, q.y - other.y) ? p : q;
-    }
-    if (kind === 'sofa') {
-      var s1 = SPOTS.sofa[0], s2 = SPOTS.sofa[1];
-      return Math.hypot(s1.x - other.x, s1.y - other.y) >= Math.hypot(s2.x - other.x, s2.y - other.y) ? s1 : s2;
-    }
-    if (kind === 'meeting') {
-      return a.id === 'A' ? SPOTS.meeting[0] : SPOTS.meeting[1];
-    }
+    if (kind === 'coffee') return pickSpot(a, SPOTS.coffee);
+    if (kind === 'sofa') return pickSpot(a, SPOTS.sofa);
+    if (kind === 'meeting') return pickSpot(a, SPOTS.meeting);
     return SPOTS.deskA;
   }
 
