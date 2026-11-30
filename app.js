@@ -1372,6 +1372,19 @@
     ctx.fill();
   }
 
+  function drawZzz(a, t) {
+    ctx.save();
+    ctx.fillStyle = 'rgba(140,120,100,.55)';
+    ctx.font = '700 12px system-ui, sans-serif';
+    ctx.textAlign = 'center';
+    for (var i = 0; i < 2; i++) {
+      var p = ((t * 0.35 + i * 0.5) % 1);
+      ctx.globalAlpha = (1 - p) * 0.7;
+      ctx.fillText('z', a.x + 26 + p * 14, a.y - 96 - p * 26);
+    }
+    ctx.restore();
+  }
+
   function drawAgentA(a, t) {
     var walking = a.path.length > 0;
     var bob = walking
@@ -1572,6 +1585,7 @@
     order.forEach(function (a) {
       if (a.id === 'A') drawAgentA(a, t);
       else drawAgentB(a, t);
+      if (a.state === 'rest' && !a.path.length) drawZzz(a, t);
     });
   }
 
