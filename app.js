@@ -69,7 +69,7 @@
   var SPOTS = {
     deskA:   { x: 190, y: 244 },
     deskB:   { x: 770, y: 244 },
-    coffee:  [{ x: 148, y: 520 }, { x: 244, y: 520 }],
+    coffee:  [{ x: 148, y: 538 }, { x: 244, y: 538 }],
     meeting: [{ x: 352, y: 322 }, { x: 608, y: 322 }],
     sofa:    [{ x: 742, y: 436 }, { x: 850, y: 436 }]
   };
@@ -273,9 +273,11 @@
 
   function positionBubble(a) {
     if (!a.bubbleEl) return;
+    var other = a.id === 'A' ? B : A;
+    var lift = (other.bubbleEl && Math.abs(a.x - other.x) < 210) ? (a.id === 'B' ? 52 : 0) : 0;
     var left = Math.min(Math.max(a.x, 92), W - 92);
     a.bubbleEl.style.left = (left / W * 100) + '%';
-    a.bubbleEl.style.top = ((a.y - (52 * CS + 16)) / H * 100) + '%';
+    a.bubbleEl.style.top = ((a.y - (52 * CS + 16) - lift) / H * 100) + '%';
   }
 
   /* ------------------------------------------------------------- movement */
@@ -733,14 +735,14 @@
     // 커피 바 앞 러그
     ctx.save();
     ctx.beginPath();
-    ctx.ellipse(184, 520, 106, 54, 0, 0, Math.PI * 2);
+    ctx.ellipse(184, 528, 100, 50, 0, 0, Math.PI * 2);
     ctx.fillStyle = '#f7e3d8';
     ctx.fill();
     ctx.strokeStyle = 'rgba(214,170,150,.5)';
     ctx.lineWidth = 2;
     ctx.stroke();
     ctx.beginPath();
-    ctx.ellipse(184, 520, 92, 44, 0, 0, Math.PI * 2);
+    ctx.ellipse(184, 528, 86, 40, 0, 0, Math.PI * 2);
     ctx.strokeStyle = 'rgba(214,170,150,.35)';
     ctx.lineWidth = 1.5;
     ctx.stroke();
@@ -1162,7 +1164,7 @@
     ctx.fill();
 
     // 스툴
-    [[148, 508], [244, 508]].forEach(function (p) {
+    [[148, 526], [244, 526]].forEach(function (p) {
       shadow(p[0], p[1] + 8, 14, 5, 0.14);
       ctx.fillStyle = '#b9c8d6';
       ctx.beginPath();
