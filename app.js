@@ -1885,8 +1885,8 @@
   chipEls.B.setAttribute('aria-pressed', store.rest.B ? 'true' : 'false');
   A.rest = store.rest.A;
   B.rest = store.rest.B;
-  if (A.rest) A.state = 'rest';
-  if (B.rest) B.state = 'rest';
+  if (A.rest) { A.state = 'rest'; moveTo(A, spotFor(A, 'sofa'), 'rest'); }
+  if (B.rest) { B.state = 'rest'; moveTo(B, spotFor(B, 'sofa'), 'rest'); }
 
   updateButtons();
   window.__officeReady = true;
