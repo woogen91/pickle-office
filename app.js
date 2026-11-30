@@ -67,8 +67,8 @@
   };
 
   var SPOTS = {
-    deskA:   { x: 190, y: 220 },
-    deskB:   { x: 770, y: 220 },
+    deskA:   { x: 190, y: 244 },
+    deskB:   { x: 770, y: 244 },
     coffee:  [{ x: 148, y: 520 }, { x: 244, y: 520 }],
     meeting: [{ x: 352, y: 322 }, { x: 608, y: 322 }],
     sofa:    [{ x: 742, y: 436 }, { x: 850, y: 436 }]
@@ -729,6 +729,30 @@
     ctx.fillStyle = 'rgba(120,84,46,.06)';
     ctx.fill();
     ctx.restore();
+
+    // 커피 바 앞 러그
+    ctx.save();
+    ctx.beginPath();
+    ctx.ellipse(184, 520, 106, 54, 0, 0, Math.PI * 2);
+    ctx.fillStyle = '#f7e3d8';
+    ctx.fill();
+    ctx.strokeStyle = 'rgba(214,170,150,.5)';
+    ctx.lineWidth = 2;
+    ctx.stroke();
+    ctx.beginPath();
+    ctx.ellipse(184, 520, 92, 44, 0, 0, Math.PI * 2);
+    ctx.strokeStyle = 'rgba(214,170,150,.35)';
+    ctx.lineWidth = 1.5;
+    ctx.stroke();
+    ctx.restore();
+
+    // 라운지 러그
+    ctx.save();
+    ctx.beginPath();
+    ctx.ellipse(800, 418, 120, 54, 0, 0, Math.PI * 2);
+    ctx.fillStyle = 'rgba(200,216,230,.28)';
+    ctx.fill();
+    ctx.restore();
   }
 
   /* ------------------------------------------------------------- furniture */
@@ -854,11 +878,12 @@
     ctx.fillText('ㄱ', f.x + 29, f.y + 25);
 
     // 의자
+    var sy = SPOTS.deskA.y;
     ctx.fillStyle = '#c3d0dd';
-    rr(f.x + 74, f.y + f.h - 6, 52, 26, 9);
+    rr(f.x + 52, sy - 28, 86, 32, 10);
     ctx.fill();
     ctx.fillStyle = '#aebfd0';
-    rr(f.x + 74, f.y + f.h + 12, 52, 8, 4);
+    rr(f.x + 48, sy + 2, 94, 10, 5);
     ctx.fill();
   }
 
@@ -958,11 +983,12 @@
     ctx.fill();
 
     // 의자
+    var sy2 = SPOTS.deskB.y;
     ctx.fillStyle = '#c3d0dd';
-    rr(f.x + 74, f.y + f.h - 6, 52, 26, 9);
+    rr(f.x + 52, sy2 - 28, 86, 32, 10);
     ctx.fill();
     ctx.fillStyle = '#aebfd0';
-    rr(f.x + 74, f.y + f.h + 12, 52, 8, 4);
+    rr(f.x + 48, sy2 + 2, 94, 10, 5);
     ctx.fill();
   }
 
@@ -970,12 +996,18 @@
     ctx.save();
     ctx.translate(x, y);
     ctx.rotate(rot || 0);
-    shadow(0, 10, 18, 6, 0.14);
-    ctx.fillStyle = '#c3d0dd';
-    rr(-16, -10, 32, 24, 8);
-    ctx.fill();
+    shadow(0, 12, 20, 7, 0.13);
     ctx.fillStyle = '#aebfd0';
-    rr(-16, -18, 32, 8, 4);
+    rr(-18, -16, 36, 10, 5);
+    ctx.fill();
+    ctx.fillStyle = '#c8d5e2';
+    rr(-17, -8, 34, 24, 9);
+    ctx.fill();
+    ctx.strokeStyle = 'rgba(130,150,172,.55)';
+    ctx.lineWidth = 1.5;
+    ctx.stroke();
+    ctx.fillStyle = '#b9c9d8';
+    rr(-17, -8, 34, 7, 4);
     ctx.fill();
     ctx.restore();
   }
