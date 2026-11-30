@@ -234,7 +234,7 @@
       state: 'work', walkPhase: 0,
       blink: 0, nextBlink: 2 + Math.random() * 3,
       idle: 5 + Math.random() * 5, chat: 8 + Math.random() * 8,
-      pauseUntil: 0, rest: false,
+      pauseUntil: 0, rest: false, hold: 0,
       bubbleEl: null, bubbleTimer: 0
     };
   }
@@ -263,6 +263,7 @@
     positionBubble(a);
     requestAnimationFrame(function () { el.classList.add('in'); });
     live.textContent = a.name + ': ' + text;
+    a.hold = (ms || 3000) / 1000 + 1.2;
     a.bubbleTimer = setTimeout(function () {
       if (a.bubbleEl !== el) return;
       el.classList.remove('in');
@@ -1588,6 +1589,7 @@
 
       stepAgent(a, dt);
       positionBubble(a);
+      if (a.hold > 0) a.hold -= dt;
 
       if (a.rest) {
         if (!a.path.length && a.state !== 'rest') a.state = 'rest';
@@ -1606,7 +1608,7 @@
       a.chat -= dt;
       if (a.chat <= 0) {
         a.chat = 9 + Math.random() * 11;
-        if (!a.path.length && !a.bubbleEl && nowSec > a.pauseUntil) {
+        if (!a.path.length && !a.bubbleEl && a.hold <= 0 && nowSec > a.pauseUntil) {
           if (a.state === 'work') say(a, pick(WORK_LINES[a.id]), 2600);
           else if (a.state === 'rest') say(a, pick(REST_LINES), 2600);
           else say(a, pick(LINES[a.id]), 2600);
